@@ -1,0 +1,4 @@
+Dépose ici les captures d'écran de tes projets (PNG ou JPG, idéalement 1600x1000).
+Puis renseigne leur chemin dans src/data/projects.js, par exemple :
+  cover: "images/projects/lawlink-1.png",
+  screenshots: ["images/projects/lawlink-1.png", "images/projects/lawlink-2.png"],
