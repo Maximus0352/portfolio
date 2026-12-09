@@ -11,7 +11,10 @@ export const profile = {
     "Étudiant en Licence 3, passionné par le développement web, je construis des applications modernes en travaillant aussi bien sur l'interface utilisateur que sur la logique serveur et les bases de données.",
 
   // Information issue de ton CV (disponibilité de stage)
-  internship: "Recherche un stage de 6 mois · disponible dès décembre 2026",
+  // Disponibilité : après la date `from`, le site affiche automatiquement « disponible dès maintenant ».
+  availability: { label: "Recherche un stage de 6 mois", from: "2026-12-21" },
+
+  location: { city: "Antananarivo", country: "Madagascar" },
 
   photo: {
     src: "images/Photo.jpeg", // remplace le fichier dans /public/images pour changer la photo
@@ -20,7 +23,7 @@ export const profile = {
     position: "50% 22%",
   },
 
-  heroTech: ["React", "Node.js", "Java", "Spring Boot", "MySQL", "Docker"],
+  heroTech: ["JavaScript", "React.js", "Node.js", "Java", "Python", "MySQL", "PostgreSQL"],
 
   about: {
     lead: "Comprendre comment les choses fonctionnent, puis apprendre à les construire.",
@@ -45,12 +48,11 @@ export const profile = {
       label: "linkedin.com/in/maximin-ferdino-razafinirina-114b58430",
       url: "https://www.linkedin.com/in/maximin-ferdino-razafinirina-114b58430",
     },
-    cv: { label: "CV_Maximin.pdf", url: "docs/CV_Maximin.pdf" },
+    cv: { label: "CV_Razafinirina_Maximin_Ferdino.pdf", url: "docs/CV_Razafinirina_Maximin_Ferdino.pdf" },
   },
 };
 
 export const navLinks = [
-  { id: "accueil", label: "Accueil" },
   { id: "a-propos", label: "À propos" },
   { id: "competences", label: "Compétences" },
   { id: "projets", label: "Projets" },

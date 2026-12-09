@@ -10,6 +10,13 @@ import { asset } from "../../utils";
 
 const ids = navLinks.map((l) => l.id);
 
+/** Initiales du logo : « Maximin Ferdino » → « MF ». */
+const initials = profile.firstName
+  .split(" ")
+  .map((w) => w[0])
+  .join("")
+  .toUpperCase();
+
 export default function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -33,6 +40,14 @@ export default function Header({ theme, onToggleTheme }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Repasse en affichage normal si on agrandit la fenêtre
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 861px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const handleNav = (e, id) => {
     e.preventDefault();
     setOpen(false);
@@ -42,8 +57,16 @@ export default function Header({ theme, onToggleTheme }) {
   return (
     <header className={`header${scrolled ? " header--scrolled" : ""}`}>
       <div className="container header__inner">
-        <Link className="logo" to="/" onClick={() => { setOpen(false); if (onHome) window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-          <span className="logo__mark">{"{mf}"}</span>
+        <Link
+          className="logo"
+          to="/"
+          aria-label={`${profile.firstName}, retour à l'accueil`}
+          onClick={() => {
+            setOpen(false);
+            if (onHome) window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          <span className="logo__mark">{initials}</span>
           <span className="logo__name">{profile.firstName}</span>
         </Link>
 
@@ -59,16 +82,21 @@ export default function Header({ theme, onToggleTheme }) {
               {l.label}
             </a>
           ))}
-          <Button className="nav__cv-mobile" variant="secondary" icon={Download} href={asset(profile.contact.cv.url)} external>
-            Télécharger mon CV
-          </Button>
+          <div className="nav__extra">
+            <Button variant="secondary" icon={Download} href={asset(profile.contact.cv.url)} external>
+              Télécharger mon CV
+            </Button>
+            <Button variant="primary" href="#contact" onClick={(e) => handleNav(e, "contact")}>
+              Me contacter
+            </Button>
+          </div>
         </nav>
 
         <div className="header__actions">
-          <Button className="header__cv" variant="secondary" size="sm" icon={Download} href={asset(profile.contact.cv.url)} external title="Télécharger mon CV">
-            CV
-          </Button>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <Button className="header__contact" variant="primary" size="sm" href="#contact" onClick={(e) => handleNav(e, "contact")}>
+            Me contacter
+          </Button>
           <button
             type="button"
             className="icon-btn burger"
@@ -77,7 +105,7 @@ export default function Header({ theme, onToggleTheme }) {
             aria-controls="menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>

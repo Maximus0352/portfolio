@@ -1,3 +1,4 @@
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -5,7 +6,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -13,37 +14,46 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.65 var(--font);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
 }
 
 h1,
 h2,
 h3,
-p,
-ul,
-ol,
-dl,
-dd,
-figure {
+h4 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
   margin: 0;
 }
 
 ul,
-ol {
+ol,
+dl,
+dd {
+  margin: 0;
   padding: 0;
   list-style: none;
-}
-
-a {
-  color: inherit;
 }
 
 img {
   display: block;
   max-width: 100%;
+}
+
+a {
+  color: inherit;
 }
 
 button {
@@ -54,7 +64,7 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 ::selection {
@@ -63,22 +73,17 @@ button {
 }
 
 .container {
-  width: min(var(--container), 100% - 3rem);
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.mono {
-  font-family: var(--font-mono);
+.section {
+  padding-block: clamp(3.25rem, 8vw, 5.5rem);
 }
 
-.gradient-text {
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Apparition discrète au scroll (désactivée si l'utilisateur réduit les animations) */
+/* Apparition douce au défilement */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -99,11 +104,16 @@ button {
     transition: none;
   }
   * {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* La lueur décorative du hero dépasse volontairement : on la coupe sans créer de zone de défilement */
-main {
-  overflow-x: clip;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

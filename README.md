@@ -1,6 +1,6 @@
 # Portfolio — Maximin Ferdino RAZAFINIRINA
 
-Portfolio React (Vite), thèmes clair/sombre, fiches projet intégrées.
+Portfolio React (Vite), thèmes clair/sombre.
 
 ## Lancer
 ```bash
@@ -17,16 +17,22 @@ npm run preview   # prévisualise le build
 | Compétences                   | `src/data/skills.js`                      |
 | Parcours                      | `src/data/journey.js`                     |
 | Projets (statut, GitHub, captures) | `src/data/projects.js`               |
+| Ville / pays (carte sur la photo)  | `location` dans `src/data/profile.js`     |
 | Ma photo                      | remplacer `public/images/Photo.jpeg`      |
 | Mon CV                        | remplacer `public/docs/CV_Maximin.pdf`    |
 | Couleurs (clair/sombre)       | `src/styles/tokens.css`                   |
-| Forme de la photo (mangue)    | variable `--mango` dans `tokens.css`      |
 | Cadrage de la photo           | `photo.position` dans `profile.js`        |
 
 ## Projets
-Pour ParkIn (et les autres), renseigne `status`, `summary`, `tech`, `github`… dans `projects.js`.
-Un champ vide est masqué ou affiché comme « à venir ». Les captures vont dans
-`public/images/projects/`.
+Chaque projet affiche une capture principale (version ordinateur, format 16:9) puis sa galerie.
+Dépose tes images dans `public/images/projects/`, puis dans `projects.js` :
+```js
+cover: "images/projects/lawlink-1.png",                       // capture principale
+screenshots: ["images/projects/lawlink-2.png", "images/projects/lawlink-3.png"], // galerie
+github: "https://github.com/…",
+```
+Sans image, des emplacements « Capture à venir » sont affichés. Un champ vide (objectif,
+fonctionnalités, technologies…) est simplement masqué.
 
 ## Déploiement
 `npm run build` puis publier `dist/` (GitHub Pages, Netlify, Vercel…). Le routage utilise `#/`,

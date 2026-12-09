@@ -1,3 +1,3 @@
-export default function Tag({ children, mono = true }) {
-  return <span className={`tag${mono ? " tag--mono" : ""}`}>{children}</span>;
+export default function Tag({ children }) {
+  return <span className="tag">{children}</span>;
 }

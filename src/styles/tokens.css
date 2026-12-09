@@ -4,66 +4,64 @@
    ========================================================================== */
 
 :root {
-  /* --- Thème clair --- */
+  /* --- Thème clair : fond crème, cartes ivoire, accent violet --- */
   --bg: #f4f0e8;
   --surface: #fffcf7;
-  --surface-2: #ece6da;
-  --text: #292631;
-  --text-2: #57525f;
-  --text-3: #6d6877;
-  --border: #e0d9ca;
-  --border-strong: #cdc4b2;
+  --surface-2: #f4f0e8;
+  --text: #26232f;
+  --text-2: #5c5766;
+  --text-3: #6e6978;
+  --border: #e6dfd1;
+  --border-strong: #d3cab8;
 
-  --accent: #8565d6;          /* couleur d'accent (éléments décoratifs, bordures) */
-  --accent-text: #6a47c2;     /* violet plus foncé pour le texte : contraste AA sur crème */
-  --accent-soft: rgba(133, 101, 214, 0.11);
+  --accent: #8565d6;
+  --accent-text: #6a47c2; /* violet foncé pour le texte : contraste AA sur crème */
+  --accent-soft: #ece3f7;
+  --btn: #7b5bd0;
+  --btn-hover: #6a4ac0;
   --on-accent: #ffffff;
 
-  /* Dégradés discrets : violet → lavande → rose pâle */
-  --grad-text: linear-gradient(100deg, #6a47c2 0%, #8d68dc 60%, #b07ad0 100%);
-  --grad-button: linear-gradient(135deg, #6f4fc6 0%, #7d5cd0 100%);
-  --glow-1: rgba(167, 139, 250, 0.22);
+  --glow-1: rgba(167, 139, 250, 0.3);
   --glow-2: rgba(244, 180, 210, 0.22);
-  --rule: linear-gradient(90deg, var(--accent), transparent);
 
-  --shadow: 0 1px 2px rgba(41, 38, 49, 0.06);
+  --shadow-sm: 0 1px 2px rgba(38, 35, 47, 0.05);
+  --shadow-md: 0 14px 34px -16px rgba(70, 45, 130, 0.28);
 
   /* --- Typographie & mesures --- */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --radius: 6px;
-  --radius-lg: 10px;
-  --container: 1160px;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Outfit Variable", "Outfit", "Poppins", system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --container: 1080px;
+  --gutter: clamp(1.25rem, 5vw, 2rem);
   --header-h: 4.25rem;
-
-  /* Forme « mangue » de la photo : haut-gauche, haut-droit et bas-droit très arrondis,
-     bas-gauche presque droit. Ajuste ces valeurs pour affiner la silhouette. */
-  --mango: 50% 46% 48% 7% / 44% 42% 46% 7%;
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #17151e;
+  --bg: #16141d;
   --surface: #211e2b;
-  --surface-2: #2a2636;
+  --surface-2: #1b1924;
   --text: #f2eff8;
-  --text-2: #b9b4c9;
-  --text-3: #9690a8;
-  --border: #302c3d;
+  --text-2: #bab5ca;
+  --text-3: #9a94ac;
+  --border: #2f2b3c;
   --border-strong: #433e56;
 
   --accent: #a78bfa;
-  --accent-text: #bba4fc;
-  --accent-soft: rgba(167, 139, 250, 0.14);
-  --on-accent: #17151e;
+  --accent-text: #bfa9fc;
+  --accent-soft: #2f2745;
+  --btn: #8f70e6;
+  --btn-hover: #a084f0;
+  --on-accent: #ffffff;
 
-  --grad-text: linear-gradient(100deg, #a78bfa 0%, #c4b0fd 55%, #e6b3ee 100%);
-  --grad-button: linear-gradient(135deg, #a78bfa 0%, #b9a2fc 100%);
-  --glow-1: rgba(139, 102, 240, 0.2);
-  --glow-2: rgba(200, 120, 190, 0.1);
+  --glow-1: rgba(139, 102, 240, 0.28);
+  --glow-2: rgba(200, 120, 190, 0.12);
 
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 34px -16px rgba(0, 0, 0, 0.6);
 
   color-scheme: dark;
 }

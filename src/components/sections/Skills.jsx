@@ -1,40 +1,49 @@
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import Tag from "../ui/Tag";
+import TechBadge from "../ui/TechBadge";
 import { skillGroups, skillExtras } from "../../data/skills";
 
 export default function Skills() {
   return (
     <section className="container section" id="competences">
       <SectionHeading
-        index="02"
+        split
         label="Compétences"
-        title="Mes compétences techniques"
-        intro="Les technologies que j'utilise dans mes projets, classées par domaine."
+        title="Les outils que j'utilise."
+        intro="Quatre familles d'outils, du navigateur jusqu'à la base de données."
       />
 
-      <div className="skills">
+      <ul className="skills">
         {skillGroups.map((g, i) => (
-          <Reveal className="skills__group" key={g.title} delay={i * 60}>
+          <Reveal as="li" className="skills__group" key={g.title} delay={i * 60}>
             <h3>
-              {g.title} <span className="skills__symbol mono" aria-hidden="true">{g.symbol}</span>
+              <span className="skills__dot" style={{ "--dot": g.color }} aria-hidden="true" />
+              {g.title}
             </h3>
             <ul>
               {g.items.map((item) => (
                 <li key={item}>
-                  <Tag>{item}</Tag>
+                  <TechBadge name={item} square />
+                  {item}
                 </li>
               ))}
             </ul>
           </Reveal>
         ))}
-      </div>
+      </ul>
 
       <Reveal className="skills__extras">
         {skillExtras.map((e) => (
-          <div key={e.title}>
+          <div className="extra" key={e.title}>
             <h3>{e.title}</h3>
-            <p>{e.text}</p>
+            <ul>
+              {e.items.map((t) => (
+                <li key={t}>
+                  <Tag>{t}</Tag>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </Reveal>
