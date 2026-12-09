@@ -43,7 +43,7 @@ export const projects = [
       "images/projects/LawLink/10.png",
       "images/projects/LawLink/11.png"
     ],
-    github: null,
+    github: "https://github.com/Maximus0352/lawlink-mada",
   },
   {
     slug: "parkin",
